@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: ltidevs
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    disk:
+      name: ltidevs-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: SQLITE_PATH
+        value: /var/data/db.sqlite3
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ltidevs.com,www.ltidevs.com,.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://ltidevs.com,https://www.ltidevs.com,https://*.onrender.com
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CONTACT_RECIPIENT_EMAIL
+        value: hello@ltidevs.com
+      - key: DEFAULT_FROM_EMAIL
+        value: hello@ltidevs.com
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false

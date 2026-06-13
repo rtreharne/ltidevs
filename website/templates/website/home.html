@@ -1,0 +1,189 @@
+{% load static %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site_settings.site_name }} | Custom VLE integrations</title>
+  <meta name="description" content="LTI Developers builds custom integrations for virtual learning environments, learning tools, and education platforms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="LTI Developers home">
+      <span class="brand-mark">LTI</span>
+      <span>Developers</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#products">Products</a>
+      <a href="#security">Security</a>
+      <a href="#chat">Ask</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">LTI, LMS and VLE integration specialists</p>
+        <h1>
+          <span>Custom integrations</span>
+          <span>for virtual learning</span>
+          <span>environments.</span>
+        </h1>
+        <p class="hero-lede">{{ site_settings.hero_body }}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Start a conversation</a>
+          <a class="button button-secondary" href="#products">View products</a>
+        </div>
+      </div>
+      <div class="signal-panel" aria-label="Integration focus areas">
+        <div class="signal-ring"></div>
+        <div class="signal-list">
+          <span>Launch</span>
+          <span>Roster</span>
+          <span>Data</span>
+          <span>Safety</span>
+        </div>
+      </div>
+    </section>
+
+    {% if messages %}
+      <div class="messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="message message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <section class="section section-grid" id="work">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2>Integration work that feels calm to run.</h2>
+      </div>
+      <div class="section-copy">
+        <p>LTI Developers connects education platforms, learning tools, and institutional systems so teams can pilot, launch, and maintain digital learning workflows with less manual effort.</p>
+        <p>We focus on the practical details: user roles, course context, launch flows, data boundaries, accessibility of rollout, and the evidence needed before wider adoption.</p>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <p class="eyebrow">Product library</p>
+        <h2>Reusable integration patterns, shaped around your VLE.</h2>
+      </div>
+      <div class="product-grid">
+        {% for product in products %}
+          <article class="product-card" style="--accent: {{ product.accent }}">
+            <div class="product-topline">
+              <span class="product-pulse"></span>
+              <span>{{ product.audience|default:"Education platform teams" }}</span>
+            </div>
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.short_summary }}</p>
+            <p class="product-description">{{ product.description }}</p>
+            {% if product.compatibility_notes %}
+              <p class="compatibility">{{ product.compatibility_notes }}</p>
+            {% endif %}
+            <div class="pilot-badge">{{ product.pilot_message }}</div>
+          </article>
+        {% empty %}
+          <p class="empty-state">Products will appear here once they are published in the admin.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="pilot-band">
+      <div>
+        <p class="eyebrow">Pilots</p>
+        <h2>Try the idea with a real cohort before you commit.</h2>
+      </div>
+      <p>Every product can be piloted with a small group of students for up to a year, free. The goal is to learn safely, prove value, and understand the operational work before a wider rollout.</p>
+    </section>
+
+    <section class="section" id="security">
+      <div class="section-heading">
+        <p class="eyebrow">Security and data safety</p>
+        <h2>Careful by default, transparent by design.</h2>
+      </div>
+      <div class="security-grid">
+        {% for note in security_notes %}
+          <article class="security-item">
+            <span class="security-index">0{{ forloop.counter }}</span>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.body }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+      <div class="section-heading">
+        <p class="eyebrow">Ask LTI Developers</p>
+        <h2>A small assistant for company and product questions.</h2>
+        <p>{{ site_settings.chatbot_intro }}</p>
+      </div>
+      <div class="chat-shell" data-chat>
+        <div class="chat-log" data-chat-log aria-live="polite">
+          <div class="chat-message bot">Ask about products, pilots, security, or custom integration work.</div>
+        </div>
+        <form class="chat-form" data-chat-form>
+          <label class="sr-only" for="chat-message">Ask a question</label>
+          <input id="chat-message" name="message" maxlength="1200" autocomplete="off" placeholder="Ask about pilots, products, or VLE integrations">
+          <button class="button button-primary" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    {% if faqs %}
+      <section class="section faq-section">
+        <div class="section-heading">
+          <p class="eyebrow">Common questions</p>
+          <h2>Fast answers before you get in touch.</h2>
+        </div>
+        <div class="faq-list">
+          {% for faq in faqs %}
+            <details>
+              <summary>{{ faq.question }}</summary>
+              <p>{{ faq.answer }}</p>
+            </details>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">Contact</p>
+        <h2>Tell us what you want to connect.</h2>
+        <p>Use the form for existing products, pilot enquiries, security questions, or custom integration work.</p>
+      </div>
+      <form class="contact-form" method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="form-field {% if field.name == 'message' or field.name == 'consent' %}wide{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <p class="field-error">{{ field.errors|striptags }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <button class="button button-primary contact-submit" type="submit">Send enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ site_settings.site_name }} builds custom integrations for virtual learning environments.</p>
+    <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>
+  </footer>
+
+  <script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>
